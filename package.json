@@ -1,1 +1,1 @@
-{"name":"high-water","private":true,"type":"module","scripts":{"test":"node test/check.mjs"}}
+{"name":"high-water","private":true,"type":"module","scripts":{"test":"node --test test/*.mjs"}}

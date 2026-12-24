@@ -7,10 +7,9 @@ import { PX, PY, PW, PH, H, HUES, buildFloor, buildScene } from '../art.js';
 const clamp = (v, m) => v < 0 ? 0 : v > m ? m : v;
 const floor = buildFloor(), stone = buildScene();
 
-function drawPool(fb, water, ball, view) {
+// Bend and light a floor picture through the water. Shadows are circles on the floor.
+export function paintWater(fb, water, floor, shadows, view) {
   const h = water.cur, S = Water.stride;
-  const bx = ball.x * 2, by = ball.y * 2, br = R * 2;
-  const shx = bx + 9, shy = by + 12, shr = (br - 1) ** 2;      // shadow on the floor
   for (let y = 0; y < PH; y++) {
     const cy = y >> 1;
     let out = (y + PY) * SW + PX;
@@ -33,12 +32,16 @@ function drawPool(fb, water, ball, view) {
       // Light: slopes facing the sun, plus crests acting as a lens (caustics).
       const curve = 4 * h[i] - h[i - 1] - h[i + 1] - h[i - S] - h[i + S];
       let add = (gx + gy) / 480 + curve / 3000;
-      if ((tx - shx) ** 2 + (ty - shy) ** 2 < shr) add -= 2;
+      for (const s of shadows) if ((tx - s.x) ** 2 + (ty - s.y) ** 2 < s.r * s.r) { add -= 2; break; }
       const level = clamp((px & 7) + Math.floor(add + dither(x, y)), 7);
       fb[out] = gx + gy > 1300 + dither(x, y) * 1100 ? GLINT : (px & ~7) | level;
     }
   }
-  if (view !== 'height') drawBall(fb, ball, bx, by, br);
+}
+function drawPool(fb, water, ball, view) {
+  const x = ball.x * 2, y = ball.y * 2, r = R * 2;
+  paintWater(fb, water, floor, [{ x: x + 9, y: y + 12, r: r - 1 }], view);
+  if (view !== 'height') drawBall(fb, ball, x, y, r);
 }
 
 const STRIPES = [H.RED, H.WHITE, H.BLUE, H.WHITE, H.YELLOW, H.WHITE];

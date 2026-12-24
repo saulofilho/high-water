@@ -46,3 +46,14 @@ export function fbm(x, y, period = 0, oct = 5) {
   for (let o = 0; o < oct; o++) { s += a * vnoise(x, y + o * 17, period); x *= 2; y *= 2; period *= 2; a /= 2; }
   return s;
 }
+
+// A 3 x 5 pixel font: each letter is five rows of three bits.
+const FONT = { A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11152', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644', Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247',
+  0: '75557', 1: '26227', 2: '61247', 3: '61216', 4: '55711', 5: '74616', 6: '34757', 7: '71222', 8: '75757', 9: '75716', '.': '00002', ',': '00024', '!': '22202', '-': '00700', ':': '02020' };
+export function text(px, str, cx, y, colour, size = 1, edge = null) {
+  const x0 = Math.round(cx - (str.length * 4 - 1) * size / 2), up = str.toUpperCase();
+  const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < SW && y < SH) px[y * SW + x] = c; };
+  const run = (ox, oy, c) => { for (let i = 0; i < up.length; i++) { const g = FONT[up[i]]; if (g) for (let r = 0; r < 5; r++) for (let b = 0; b < 3; b++) if (+g[r] >> (2 - b) & 1) for (let v = 0; v < size; v++) for (let u = 0; u < size; u++) put(x0 + (i * 4 + b) * size + u + ox, y + r * size + v + oy, c); } };
+  if (edge !== null) for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [0, 2]]) run(a, b, edge);
+  run(0, 0, colour);
+}

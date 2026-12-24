@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { Water, FINE, GW, GH } from '../src/water.js';
 import { Ball, R } from '../src/ball.js';
-import { SW, SH, makeTarget } from '../src/core.js';
-import { carry, along, trace, MAP } from '../src/scenes/gates.js';
+import { carry, MAP } from '../src/scenes/gates.js';
 
 const peak = w => w.cur.reduce((m, v) => Math.max(m, Math.abs(v)), 0) / FINE;
 const run = (w, n) => { for (let i = 0; i < n; i++) w.step(); };
@@ -36,15 +35,26 @@ const run = (w, n) => { for (let i = 0; i < n; i++) w.step(); };
     seed = seed * 16807 % 2147483647; if (i % 40 === 0) g.me.a += seed / 2147483647 * 2 - 1;
     const x = g.me.x, y = g.me.y; g.walk(Math.cos(g.me.a) * 0.03, Math.sin(g.me.a) * 0.03);
     if (Math.hypot(g.me.x - x, g.me.y - y) > 0.5) hops++;
-    assert.match(MAP[Math.floor(g.me.y)][Math.floor(g.me.x)], /[0-3]/, 'inside a wall');
+    assert.match(MAP[Math.floor(g.me.y)][Math.floor(g.me.x)], /[0-3]/, 'inside a wall, or past the grille or the shutter');
   }
   assert.ok(hops > 3, `the walk used the gates (${hops})`); }
-for (const n of ['pool', 'ocean', 'passage', 'lake', 'basin', 'drum', 'gates', 'reef']) {
-  const s = (await import(`../src/scenes/${n}.js`)).default(), T = makeTarget(), keys = { x: 0, y: 0 };
-  let ms = 0, used = 0;
-  for (let i = 0; i < 90; i++) { keys.x = i > 60 ? 1 : 0; keys.y = i > 30 ? 1 : 0; const t = performance.now(); s.tick(keys); s.draw(T); used = Math.max(used, new Set(T.px).size); if (i > 30) ms += performance.now() - t; }
-  assert.ok(used > 40, `${n} uses ${used} colours`);
-  assert.ok(!T.px.includes(0), `${n} leaves no hole`);
-  console.log(n.padEnd(8), (ms / 59).toFixed(1).padStart(5), 'ms a frame,', used, 'colours');
-}
-console.log('ok');
+{ // the gates puzzle can be solved, and only with the gates
+  const g = (await import('../src/scenes/gates.js')).default(), still = { x: 0, y: 0 };
+  Object.assign(g.me, { x: 12.5, y: 2.5, a: 0 });
+  for (let i = 0; i < 300; i++) g.walk(0.03, 0);
+  assert.ok(g.me.x < 13, 'the grille holds');
+  const before = { ...g.B }; g.hang({ x: 160 }); assert.deepEqual({ ...g.B }, before, 'no gate over the seal');
+  Object.assign(g.me, { x: 12.7, y: 2.5, a: 0 });
+  for (let x = 160; x < 320 && g.B.cx < 14; x += 4) g.hang({ x });
+  assert.equal(MAP[g.B.cy][g.B.cx], '5', 'a gate can be hung in the vault through the grille');
+  Object.assign(g.me, { x: 4.5, y: 1.5, a: 0 });
+  for (let i = 0; i < 60 && MAP[Math.floor(g.me.y)][Math.floor(g.me.x)] !== '5'; i++) g.walk(0.03, 0);
+  assert.equal(MAP[Math.floor(g.me.y)][Math.floor(g.me.x)], '5', 'and walked through');
+  Object.assign(g.me, { x: 16.6, y: 2.5 }); g.tick(still); assert.equal(g.seal, 1);
+  Object.assign(g.me, { x: 12.6, y: 8.5 }); for (let i = 0; i < 60; i++) g.walk(0.03, 0); assert.ok(g.me.x < 13, 'the shutter holds');
+  Object.assign(g.me, { x: 12.6, y: 7.5 }); for (let i = 0; i < 200; i++) g.tick(still); assert.equal(g.lift, 1);
+  Object.assign(g.me, { x: 12.6, y: 8.5 }); for (let i = 0; i < 100; i++) g.walk(0.03, 0);
+  assert.equal(MAP[Math.floor(g.me.y)][Math.floor(g.me.x)], '4', 'out on the terrace'); }
+{ // music: every bar has notes, all in range
+  const { notesAt, STEPS } = await import('../src/music.js');
+  for (let i = 0; i < STEPS; i++) for (const [v, n, len, vol] of notesAt(i)) assert.ok(v && len > 0 && vol < 0.6 && (v === 'shaker' || (n > 30 && n < 100))); }

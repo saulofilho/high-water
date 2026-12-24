@@ -42,7 +42,7 @@ export default function reef() {
   let depth = 470, want = null, t = 0, dir = -1, wait = 90, finger = null, grab = null;
   const MAX = FLOOR + 44;
   return {
-    palette: makePalette(HUES), hint: 'Drag up and down to surface and dive.', actions: [], get depth() { return depth; }, set depth(v) { depth = v; wait = 1e9; },
+    palette: makePalette(HUES), hint: 'Drag up and down to surface and dive.', actions: [], get under() { return depth > 190; }, get depth() { return depth; }, set depth(v) { depth = v; wait = 1e9; },
     tick(keys) {
       t++; sea.tick();
       if (keys.y) { depth -= keys.y * 3; wait = 240; }
