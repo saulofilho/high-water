@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High Water</title>
+<meta name="description" content="Eight small water scenes to play with. Software rendering in 256 colours.">
+<link rel="icon" href="favicon.svg">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100dvh; background: #14212e; color: #f6e2bd; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px }
+  main { width: min(100%, 1280px, calc((100dvh - 150px) * 320 / 224)); min-width: min(100%, 300px) }
+  canvas { display: block; width: 100%; aspect-ratio: 320 / 224; image-rendering: pixelated; touch-action: none }
+  nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-bottom: 8px }
+  nav a { color: #9fb0b8; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent }
+  nav a:hover { color: #f6e2bd }
+  nav a[aria-current] { color: #f6e2bd; border-color: #ffa884 }
+  footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 36px; align-items: center }
+  footer p { margin: 0 auto 0 0 }
+  #actions { display: flex; flex-wrap: wrap; gap: 8px }
+  button { font: inherit; color: inherit; background: none; border: 1px solid #5d6b74; padding: 6px 12px; min-height: 36px; cursor: pointer }
+  button:hover { border-color: #f6e2bd }
+  button[aria-pressed=true] { background: #f6e2bd; color: #14212e; border-color: #f6e2bd }
+  :focus-visible { outline: 2px solid #ffa884; outline-offset: 2px }
+</style>
+<main>
+  <nav id="scenes" aria-label="Scenes"></nav>
+  <canvas width="320" height="224" role="img" aria-label="The scene"></canvas>
+  <footer><p id="hint"></p><div id="actions"></div></footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</html>

@@ -1,0 +1,35 @@
+# High Water
+
+Eight small water scenes to play with in the browser, drawn in software in 256 colours at 320 x 224.
+
+They are a study of how the scenes in Wombletook's
+[Sega 32X demos](https://www.youtube.com/watch?v=ZFZ4yp5kWMo) could work. The author has not
+published code. Everything here, code and art, is my own version built on well-known methods.
+It runs in a browser, not on a 32X, and it uses decimal numbers freely outside the wave solver.
+
+| Scene | What to do | The idea behind it |
+| --- | --- | --- |
+| Pool | touch the water, drag the ball | a grid of heights; the slope bends the view of the floor |
+| Ocean | drag to look, change the weather | each screen column walks from near to far and draws only what rises higher |
+| Boat | arrow keys, or hold and pull | the water under the bow, stern and sides tilts the hull |
+| Lake | touch the lake | a painting read upside down, shifted by the ripples |
+| Tank | touch the water, drag outside to walk around | the pool solver, hit by a ray from each pixel |
+| Drum | hit it (it makes a sound) | the same solver, nailed down around a circle |
+| Gates | arrow keys; touch a wall to move the orange gate | a column's ray enters one gate and goes on from the other |
+| Reef | drag up and down | the screen is cut along the waterline: sea above, painted layers below |
+
+Number keys 1 to 8 switch scenes. Arrow keys or WASD move.
+
+## Code
+
+- `src/core.js`: colours, dither, noise. 32 hues x 8 light levels, so lighting a pixel only changes its index.
+- `src/water.js`: the wave solver, in integers. 128 x 96 cells.
+- `src/sea.js`: the open sea, sky, islands and buoys. `src/r3d.js`: polygons with a depth test.
+- `src/tank.js`: finds where each pixel's ray meets the water. Used by the tank and the drum.
+- `src/scenes/`: one file per scene.
+
+## Run
+
+    python3 -m http.server 9413
+
+    npm test
