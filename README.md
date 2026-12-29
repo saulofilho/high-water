@@ -2,6 +2,8 @@
 
 Nine small water scenes to play with in the browser, drawn in software in 256 colours at 320 x 224.
 
+![The pool scene: a tiled pool seen from above, with a swim ring and a beach ball](.github/images/screenshot.webp)
+
 They are a study of how the scenes in Wombletook's
 [Sega 32X demos](https://www.youtube.com/watch?v=ZFZ4yp5kWMo) could work. The author has not
 published code. Everything here, code and art, is my own version built on well-known methods.
