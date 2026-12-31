@@ -1,0 +1,18 @@
+{
+  "id": "/high-water/",
+  "name": "High Water",
+  "short_name": "High Water",
+  "description": "Nine small water scenes to play with. Software rendering in 256 colours.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14212e",
+  "theme_color": "#14212e",
+  "categories": ["games", "graphics"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

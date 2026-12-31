@@ -33,6 +33,10 @@ written for this project. It goes dull when the Reef camera is under water.
 - `src/music.js`: the tune and its FM and square voices, made live with Web Audio. `src/sound.js`: effects.
 - `src/scenes/`: one file per scene.
 
+## Install it
+
+High Water is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Run
 
     python3 -m http.server 9413
