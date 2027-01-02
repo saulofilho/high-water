@@ -49,6 +49,15 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => down.delete(e.code));
 addEventListener('blur', () => down.clear());
 
+// Whole zoom in device pixels, so every pixel has the same size. The style sheet says how much room there is.
+function fit() {
+  const main = $('main'), d = devicePixelRatio || 1; main.style.width = '';
+  const k = main.clientWidth * d / SW, css = z => z * SW / d;
+  let z = Math.floor(k + 1e-3); if (css(z) < 300) z = Math.round(k); // too small to play: take the next zoom if it is close
+  if (css(z) >= 300 && css(z) <= innerWidth) main.style.width = css(z) + 'px';
+}
+addEventListener('resize', fit); fit();
+
 const at = e => { const b = canvas.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * SW, y: (e.clientY - b.top) / b.height * SH }; };
 canvas.addEventListener('pointerdown', e => { if (finger !== null) return; canvas.setPointerCapture(e.pointerId); finger = e.pointerId; scene.down({ ...at(e), touch: e.pointerType === 'touch' }); mark(); });
 canvas.addEventListener('pointermove', e => {
